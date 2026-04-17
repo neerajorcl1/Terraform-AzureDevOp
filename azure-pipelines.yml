@@ -46,11 +46,11 @@ stages:
           commandOptions: '-out $(Build.SourcesDirectory)/tfplanfile'
           environmentServiceNameAzureRM: 'Azure subscription 1(93ecd002-29bd-4eef-983c-09c93f650dc0)'
       - task: ArchiveFiles@2
-        displayName: ArchiveFiles
+        displayName: 'Archive source files'
         inputs:
           rootFolderOrFile: '$(Build.SourcesDirectory)'
           includeRootFolder: true
-          archiveType: 'zip'
+          archiveType: zip
           archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
           replaceExistingArchive: true
       - task: PublishBuildArtifacts@1
