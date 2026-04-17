@@ -25,6 +25,11 @@ stages:
           backendAzureRmStorageAccountName: 'azurebackendstorageabhi'
           backendAzureRmContainerName: 'backend'
           backendAzureRmKey: 'terraform.tfstate'
+      # ONE-TIME IMPORT (remove after first successful run)
+      - script: |
+          terraform import azurerm_resource_group.example "/subscriptions/93ecd002-29bd-4eef-983c-09c93f650dc0/resourceGroups/example-resources1"
+        displayName: "Import Resource Group"
+        workingDirectory: '$(Build.SourcesDirectory)'
       - task: TerraformTask@5
         displayName: Terraform validate
         inputs:
