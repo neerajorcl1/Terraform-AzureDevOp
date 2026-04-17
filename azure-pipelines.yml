@@ -1,0 +1,61 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  branches:
+    include:
+      - main
+
+stages:
+  - stage: Build
+    jobs:
+    - job: Build
+      pool:
+        name: "azureagent"
+      steps:
+      - task: TerraformTask@5
+        displayName: Terraform Init
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          backendServiceArm: 'Azure subscription 1(93ecd002-29bd-4eef-983c-09c93f650dc0)'
+          backendAzureRmResourceGroupName: 'example-resources1'
+          backendAzureRmStorageAccountName: 'azurebackendstorageabhi'
+          backendAzureRmContainerName: 'backend'
+          backendAzureRmKey: 'terraform.tfstate'
+      - task: TerraformTask@5
+        displayName: Terraform validate
+        inputs:
+          provider: 'azurerm'
+          command: 'validate'
+      - task: TerraformTask@5
+        displayName: Terraform fmt
+        inputs:
+          provider: 'azurerm'
+          command: 'custom'
+          outputTo: 'console'
+          customCommand: 'fmt'
+          environmentServiceNameAzureRM: 'Azure subscription 1(93ecd002-29bd-4eef-983c-09c93f650dc0)'
+      - task: TerraformTask@5
+        displayName: Terraform plan
+        inputs:
+          provider: 'azurerm'
+          command: 'plan'
+          commandOptions: '-out $(Build.SourcesDirectory)/tfplanfile'
+          environmentServiceNameAzureRM: 'Azure subscription 1(93ecd002-29bd-4eef-983c-09c93f650dc0)'
+      - task: ArchiveFiles@2
+        displayName: ArchiveFiles
+        inputs:
+          rootFolderOrFile: '$(Build.SourcesDirectory)'
+          includeRootFolder: true
+          archiveType: 'zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+          replaceExistingArchive: true
+      - task: PublishBuildArtifacts@1
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: '$(Build.BuildId)-build'
+          publishLocation: 'Container'
+          
