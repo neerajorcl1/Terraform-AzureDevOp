@@ -30,7 +30,7 @@ stages:
         inputs:
           provider: 'azurerm'
           command: 'custom'
-          customCommand: 'import azurerm_resource_group.example "/subscriptions/93ecd002-29bd-4eef-983c-09c93f650dc0/resourceGroups/example-resources1"'
+          customCommand: 'import azurerm_resource_group.example /subscriptions/93ecd002-29bd-4eef-983c-09c93f650dc0/resourceGroups/example-resources1'
           environmentServiceNameAzureRM: 'Azure subscription 1(93ecd002-29bd-4eef-983c-09c93f650dc0)'
           workingDirectory: '$(Build.SourcesDirectory)'
       - task: TerraformTask@5
