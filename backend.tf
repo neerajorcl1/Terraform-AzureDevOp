@@ -4,6 +4,6 @@ terraform {
     storage_account_name = "azurebackendstorageabhi"
     container_name = "backend"
     key = "terraform.tfstate"
-    access_key = "P8aHOQs54N9P8DxV87JrIZZtJajkL/kMKlw7KIK/ATTzfbgHAZHdaDbc2GiVv268Yafd1uTuWrsu+AStSlMyVg=="
+    access_key = "IAkvirDi/dBurpJMSd3MdUf4hroM702Odu7mRZz9ynh8OEYc5gmtDwbp9BqGg63Vt4q5tx+Za9jf+ASt+thpeg=="
   }
 }
