@@ -41,3 +41,13 @@ tf plan
 ```shell
 tf apply --auto-approve
 ```
+
+azureuser@azureagent:~/myagent/_work/3/s$ pwd
+/home/azureuser/myagent/_work/3/s
+
+azureuser@azureagent:~/myagent/_work/3/s$ ls -lrt
+-rw-rw-r-- 1 azureuser azureuser 1029 Apr 17 14:35 README.md
+-rw-rw-r-- 1 azureuser azureuser 2089 Apr 17 14:42 azure-pipelines.yml
+-rw-rw-r-- 1 azureuser azureuser  342 Apr 17 14:42 backend.tf
+-rw-rw-r-- 1 azureuser azureuser 2289 Apr 17 14:42 main.tf
+-rw-rw-r-- 1 azureuser azureuser 5628 Apr 17 14:42 tfplanfile
