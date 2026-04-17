@@ -56,7 +56,6 @@ stages:
       - task: PublishBuildArtifacts@1
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-          #ArtifactName: '$(Build.BuildId)-build'
-          ArtifactName: 'tf'
+          ArtifactName: '$(Build.BuildId)-build'
           publishLocation: 'Container'
           
